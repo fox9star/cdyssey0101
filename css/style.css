@@ -1,5 +1,6 @@
 /* ===== 변수 ===== */
 :root {
+  /* 색상 */
   --color-bg: #ffffff;
   --color-bg-alt: #f3f5f9;
   --color-surface: #ffffff;
@@ -11,10 +12,15 @@
   --color-error: #d33a3a;
   --color-success: #1f8f4d;
   --color-nav-scrolled: rgba(255, 255, 255, 0.92);
+
+  /* 그림자 */
   --shadow: 0 4px 14px rgba(20, 30, 60, 0.1);
   --shadow-hover: 0 10px 24px rgba(20, 30, 60, 0.18);
 
+  /* 타이포그래피 */
   --font-base: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 간격 / 레이아웃 */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -25,6 +31,7 @@
 }
 
 [data-theme="dark"] {
+  /* 다크 모드 색상 */
   --color-bg: #12151c;
   --color-bg-alt: #1a1e28;
   --color-surface: #202534;
@@ -36,6 +43,8 @@
   --color-error: #ff7a7a;
   --color-success: #4cd286;
   --color-nav-scrolled: rgba(18, 21, 28, 0.92);
+
+  /* 다크 모드 그림자 */
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.6);
 }
