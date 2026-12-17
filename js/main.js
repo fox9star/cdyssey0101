@@ -162,16 +162,20 @@ const setProjectState = (patch) => {
 };
 
 async function loadRepos() {
+  // 요청 시작 직후 로딩 스피너를 표시해 대기 상태를 즉시 피드백
   setProjectState({ status: 'loading' });
   try {
     const url = `https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=${CONFIG.maxRepos}`;
     const res = await fetch(url);
     if (!res.ok) {
+      // 403 요청 한도 초과와 일반 HTTP 오류(404/500 등)를 구분해 안내 메시지 생성
       throw new Error(res.status === 403 ? 'API 요청 한도를 초과했습니다 (403). 잠시 후 다시 시도하세요.' : `서버 오류 (${res.status})`);
     }
     const repos = await res.json();
+    // 응답 배열 길이에 따라 카드 렌더링(success) 또는 빈 상태 안내(empty)로 분기
     setProjectState({ repos, filter: 'All', status: repos.length ? 'success' : 'empty' });
   } catch (err) {
+    // HTTP 오류나 네트워크 단절 시 에러 문구와 재시도 버튼을 노출하기 위해 error 상태로 전환
     setProjectState({ status: 'error', errorMessage: err.message });
   }
 }
