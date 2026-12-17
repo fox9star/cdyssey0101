@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="순수 HTML/CSS/JavaScript로 만든 개인 포트폴리오">
+  <title>Portfolio | fox9star</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a href="#hero" class="nav__logo">&lt;fox9star /&gt;</a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">Hello!</p>
+        <h1 class="hero__title">I am <span class="hero__typing" id="typing"></span><span class="cursor" aria-hidden="true">|</span></h1>
+        <p class="hero__desc">사용자 이벤트가 화면 변화로 이어지는 흐름을 좋아하는 프론트엔드 개발자입니다.</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--outline">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">About Me</h2>
+        <div class="about__content reveal">
+          <img src="images/profile.svg" alt="fox9star의 프로필 일러스트" class="about__img" width="220" height="220">
+          <div class="about__text">
+            <p>안녕하세요! 웹의 기본기인 HTML, CSS, JavaScript를 탄탄히 다지고 있는 개발자 fox9star입니다.</p>
+            <p>프레임워크 없이 DOM을 직접 다루며 "이벤트 → 상태 → 렌더링"의 흐름을 이해하는 것을 목표로 이 사이트를 만들었습니다.</p>
+            <ul class="about__facts">
+              <li><strong>관심사</strong> 웹 접근성, 인터랙션 디자인</li>
+              <li><strong>목표</strong> 사용자 중심의 UI를 만드는 개발자</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal">Skills</h2>
+        <ul class="skills__list reveal">
+          <li class="skill-badge">HTML5</li>
+          <li class="skill-badge">CSS3</li>
+          <li class="skill-badge">JavaScript (ES6+)</li>
+          <li class="skill-badge">Flexbox / Grid</li>
+          <li class="skill-badge">Fetch API</li>
+          <li class="skill-badge">Git / GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">Projects</h2>
+        <p class="section__sub reveal">GitHub API로 불러온 저장소 목록입니다.</p>
+        <div class="filters" id="filters" role="group" aria-label="언어별 필터"></div>
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+        <div class="projects__grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section__title reveal">Contact</h2>
+        <form class="contact__form reveal" id="contact-form" novalidate>
+          <div class="form__group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="메시지를 입력하세요"></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn--primary">Send</button>
+          <p class="form__success" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year">2026</span> fox9star. All rights reserved.</p>
+      <ul class="footer__social">
+        <li><a href="https://github.com/" id="github-link" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
